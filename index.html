@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07151b">
+  <meta name="description" content="A collection of projects, ideas, experiments and things made with curiosity.">
+  <title>Projects & Ideas</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07151b;
+      --bg-soft: #0b2029;
+      --surface: #102833;
+      --surface-2: #173744;
+      --text: #e8f7fb;
+      --muted: #9bb8c2;
+      --line: rgba(160, 224, 244, .14);
+      --accent: #6fd7ff;
+      --accent-strong: #a4e7ff;
+      --accent-ink: #07151b;
+      --glow: rgba(80, 194, 232, .15);
+      --shadow: 0 22px 70px rgba(0,0,0,.28);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #e1edf0;
+      --bg-soft: #e9f3f4;
+      --surface: #f1f8f8;
+      --surface-2: #d8edf1;
+      --text: #18323b;
+      --muted: #58727b;
+      --line: rgba(35, 103, 125, .16);
+      --accent: #087b9e;
+      --accent-strong: #05627f;
+      --accent-ink: #f4fbfd;
+      --glow: rgba(66, 177, 211, .14);
+      --shadow: 0 22px 70px rgba(35, 77, 88, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 78% 8%, var(--glow), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; font-weight: 700; letter-spacing: -.03em;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 11px;
+      color: var(--accent); background: var(--surface);
+      font-family: Georgia, serif; font-size: 19px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 20px; }
+    .nav-link {
+      color: var(--muted); text-decoration: none; font-size: 13px;
+      transition: color .2s ease;
+    }
+    .nav-link:hover { color: var(--text); }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 13px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--text); background: var(--surface);
+      cursor: pointer; font-size: 12px;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-icon { color: var(--accent); font-size: 15px; }
+
+    .hero {
+      position: relative;
+      padding: 112px 0 92px;
+      display: grid; grid-template-columns: 1.25fr .75fr;
+      gap: 60px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--accent); text-transform: uppercase;
+      letter-spacing: .16em; font-size: 10px; font-weight: 750;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--accent); }
+    h1 {
+      margin: 22px 0 20px; max-width: 760px;
+      font-size: clamp(46px, 6.8vw, 82px); line-height: .99;
+      letter-spacing: -.075em; font-weight: 650;
+    }
+    h1 span { color: var(--accent); }
+    .hero-copy {
+      max-width: 570px; margin: 0; color: var(--muted);
+      font-size: clamp(15px, 1.7vw, 18px); line-height: 1.85;
+    }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 46px; padding: 0 19px; border-radius: 8px;
+      text-decoration: none; font-size: 13px; font-weight: 700;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: var(--accent-ink); }
+    .button-primary:hover { background: var(--accent-strong); }
+    .button-secondary { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+    .button-secondary:hover { border-color: var(--accent); }
+
+    .hero-art {
+      min-height: 330px; position: relative; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      background:
+        linear-gradient(145deg, transparent 20%, var(--glow)),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .orbit {
+      width: 230px; height: 230px; border: 1px solid var(--line);
+      border-radius: 50%; position: absolute; transform: rotate(-25deg);
+    }
+    .orbit::before, .orbit::after {
+      content: ""; position: absolute; border: 1px solid var(--line); border-radius: 50%;
+    }
+    .orbit::before { inset: 25px -24px; transform: rotate(55deg); }
+    .orbit::after { inset: -25px 38px; transform: rotate(-35deg); }
+    .art-core {
+      position: relative; z-index: 1; width: 116px; height: 116px;
+      display: grid; place-items: center; border-radius: 32px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      color: var(--accent); font-family: Georgia, serif; font-size: 54px;
+      box-shadow: 0 18px 50px var(--glow);
+      transform: rotate(-8deg);
+    }
+    .art-label {
+      position: absolute; bottom: 24px; left: 26px; right: 26px;
+      display: flex; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: 10px; letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .art-label strong { color: var(--text); font-weight: 600; }
+
+    .section-head {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 24px; margin-bottom: 26px;
+    }
+    .section-kicker {
+      margin: 0 0 8px; color: var(--accent); text-transform: uppercase;
+      letter-spacing: .15em; font-size: 10px; font-weight: 750;
+    }
+    h2 {
+      margin: 0; font-size: clamp(27px, 3vw, 38px);
+      line-height: 1.12; letter-spacing: -.05em; font-weight: 630;
+    }
+    .section-description { max-width: 360px; margin: 0; color: var(--muted); font-size: 13px; }
+    .projects { padding: 30px 0 105px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card {
+      position: relative; display: flex; flex-direction: column;
+      min-height: 330px; padding: 28px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 15px;
+      background: var(--surface); text-decoration: none;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px); border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .project-number { color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+    .card-arrow {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%; color: var(--accent);
+      font-size: 17px; transition: transform .2s ease;
+    }
+    .project-card:hover .card-arrow { transform: translate(2px, -2px); }
+    .project-symbol {
+      width: 58px; height: 58px; margin: 36px 0 23px;
+      display: grid; place-items: center; border-radius: 16px;
+      background: var(--surface-2); color: var(--accent);
+      border: 1px solid var(--line); font-family: Georgia, serif; font-size: 29px;
+    }
+    .project-card h3 {
+      margin: 0 0 9px; font-size: 22px; letter-spacing: -.04em; font-weight: 650;
+    }
+    .project-card p { max-width: 440px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; margin-top: auto; padding-top: 25px;
+      color: var(--accent); font-size: 11px; font-weight: 700;
+    }
+    .tag {
+      padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line);
+      color: var(--muted); font-size: 10px; font-weight: 550;
+    }
+    .future-card {
+      border-style: dashed; background: transparent; cursor: default;
+    }
+    .future-card:hover { transform: none; box-shadow: none; border-color: var(--line); }
+    .future-card .project-symbol { color: var(--muted); background: transparent; }
+
+    .about {
+      margin-bottom: 90px; padding: 35px;
+      display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: var(--bg-soft);
+    }
+    .about h2 { max-width: 300px; }
+    .about-copy { color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .about-copy p { margin: 0 0 12px; }
+    .about-copy p:last-child { margin-bottom: 0; }
+
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner {
+      min-height: 85px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+      color: var(--muted); font-size: 11px;
+    }
+    .footer-brand { color: var(--text); font-weight: 650; }
+    .back-top { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 36px, 600px); }
+      .topbar { height: 70px; }
+      .top-actions { gap: 12px; }
+      .nav-link { display: none; }
+      .hero { padding: 75px 0 55px; grid-template-columns: 1fr; gap: 38px; }
+      h1 { max-width: 600px; }
+      .hero-art { min-height: 260px; }
+      .orbit { width: 185px; height: 185px; }
+      .art-core { width: 92px; height: 92px; font-size: 43px; }
+      .projects { padding-bottom: 70px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 300px; }
+      .about { grid-template-columns: 1fr; gap: 18px; padding: 26px; margin-bottom: 65px; }
+      .footer-inner { padding: 22px 0; align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Projects homepage">
+        <span class="brand-mark">i.</span>
+        <span>Independent Projects</span>
+      </a>
+      <div class="top-actions">
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#about">About</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☼</span>
+          <span id="themeLabel">Light mode</span>
+        </button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="eyebrow">A space for ideas and making</div>
+        <h1>Curiosity turns<br>ideas into <span>work.</span></h1>
+        <p class="hero-copy">
+          A growing collection of projects, experiments and things made with care.
+          Explore the work, follow an idea, or come back to see what is being built next.
+        </p>
+        <div class="hero-links">
+          <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#about">A little about this space</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Abstract illustration representing ideas and creativity">
+        <div class="orbit"></div>
+        <div class="art-core">i.</div>
+        <div class="art-label">
+          <span><strong>Think.</strong> Make. Improve.</span>
+          <span>EST. 2026</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="projects" id="projects">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Selected work</p>
+            <h2>Projects & explorations</h2>
+          </div>
+          <p class="section-description">
+            Each project has its own space. This page brings them together in one place.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <a class="project-card" href="/mind/">
+            <div class="card-top">
+              <span class="project-number">PROJECT 01 / BOOK</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-symbol" aria-hidden="true">⌘</div>
+            <h3>The Mind That Watches Itself</h3>
+            <p>
+              A practical journey through observation, critical thinking,
+              creativity and metacognition — learning to notice how we think.
+            </p>
+            <div class="card-footer">
+              <span>Visit the online book <span aria-hidden="true">→</span></span>
+              <span class="tag">Reading & learning</span>
+            </div>
+          </a>
+
+          <div class="project-card future-card" aria-label="Future project placeholder">
+            <div class="card-top">
+              <span class="project-number">PROJECT 02 / COMING LATER</span>
+              <span class="card-arrow" aria-hidden="true">＋</span>
+            </div>
+            <div class="project-symbol" aria-hidden="true">✳</div>
+            <h3>Something in progress</h3>
+            <p>
+              A place reserved for a future idea. New projects can be added here
+              as this collection grows.
+            </p>
+            <div class="card-footer">
+              <span>More to come</span>
+              <span class="tag">In the future</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div>
+          <p class="section-kicker">About this space</p>
+          <h2>Built one idea at a time.</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            This is a home for independent work: ideas explored, skills practised,
+            and projects developed step by step.
+          </p>
+          <p>
+            The projects may be different in subject, but they share a simple
+            approach — stay curious, pay attention to details, learn through
+            practice, and keep improving.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span><span class="footer-brand">Independent Projects</span> · A growing collection of work</span>
+      <a class="back-top" href="#">Back to top ↑</a>
+      <span>© <span id="year"></span></span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("themeToggle");
+      const label = document.getElementById("themeLabel");
+      const icon = document.getElementById("themeIcon");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        const isDark = theme === "dark";
+        label.textContent = isDark ? "Light mode" : "Dark mode";
+        icon.textContent = isDark ? "☼" : "☾";
+        button.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        themeColor.setAttribute("content", isDark ? "#07151b" : "#e1edf0");
+      }
+
+      button.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem("homepage-theme", next); } catch (_) {}
+      });
+
+      try {
+        const saved = localStorage.getItem("homepage-theme");
+        if (saved === "light" || saved === "dark") applyTheme(saved);
+      } catch (_) {}
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
